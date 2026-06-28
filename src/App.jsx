@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import "./App.css"
+import logo from "./logo-solar.png"
 
 const IMAGES = {
   hero: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1920&q=85",
@@ -59,11 +61,12 @@ const css = `
   /* ── NAV ─────────────────────────────────────────── */
   nav {
     position:fixed; inset:0 0 auto 0; z-index:200;
-    height:64px; padding:0 56px;
+    height:64px; padding:45px 56px;
     display:flex; align-items:center; justify-content:space-between;
     backdrop-filter:blur(24px) saturate(1.4);
     background:rgba(8,9,26,.7);
     border-bottom:1px solid rgba(255,193,7,.1);
+    
   }
   .logo {
     display:flex; align-items:center; gap:10px;
@@ -289,6 +292,14 @@ const css = `
     font-size:.98rem; color:var(--light);
     font-weight:300; line-height:1.75;
     max-width:580px;
+   
+  }
+
+  .subTi{
+   display:flex;
+    justify-content:center;
+    align-itens:center;
+    margin: 0 auto;
   }
 
   /* ── WHAT IS ─────────────────────────────────────── */
@@ -485,6 +496,7 @@ const css = `
     position:absolute; inset:0;
     background-image:url('${IMAGES.future}');
     background-size:cover; background-position:center;
+    opacity:40%;
   }
   .concl-ov {
     position:absolute; inset:0;
@@ -587,7 +599,248 @@ const css = `
   @media(max-width:540px) {
     .inst-grid,.curio-grid,.steps { grid-template-columns:1fr; }
   }
+/* ── QUIZ ────────────────────────────────────────── */
+  .quiz-wrap {
+    width:100%; padding:100px 56px;
+    background:var(--panel);
+    position:relative; overflow:hidden;
+  }
+  .quiz-wrap::before {
+    content:'';
+    position:absolute; top:-120px; right:-120px;
+    width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,193,7,.07),transparent 70%);
+    pointer-events:none;
+  }
+  .quiz-wrap::after {
+    content:'';
+    position:absolute; bottom:-80px; left:-80px;
+    width:360px; height:360px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,87,34,.05),transparent 70%);
+    pointer-events:none;
+  }
+  .quiz-inner { max-width:860px; margin:0 auto; position:relative; z-index:1; }
+ 
+  /* progress bar */
+  .qz-progress-track {
+    width:100%; height:4px; background:rgba(255,255,255,.08);
+    border-radius:100px; margin-bottom:40px; overflow:hidden;
+  }
+  .qz-progress-fill {
+    height:100%;
+    background:linear-gradient(90deg,var(--sun),var(--coral));
+    border-radius:100px;
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .qz-meta {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px;
+  }
+  .qz-counter {
+    font-size:.75rem; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:var(--sun);
+  }
+  .qz-score-live {
+    display:flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; color:var(--muted);
+  }
+  .qz-score-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; }
+ 
+  /* question card */
+  .qz-card {
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:24px; padding:48px 52px;
+    backdrop-filter:blur(12px);
+    transition:transform .3s ease;
+  }
+  .qz-q-num {
+    display:inline-block;
+    background:linear-gradient(135deg,var(--sun),var(--amber));
+    color:var(--deep);
+    font-family:'Outfit',sans-serif; font-weight:900;
+    font-size:.8rem; padding:5px 14px; border-radius:100px;
+    letter-spacing:.5px; margin-bottom:20px;
+  }
+  .qz-question {
+    font-family:'Outfit',sans-serif; font-weight:700;
+    font-size:clamp(1.15rem,2.5vw,1.55rem);
+    line-height:1.35; letter-spacing:-.5px;
+    color:var(--white); margin-bottom:36px;
+  }
+ 
+  /* V/F buttons */
+  .qz-btns {
+    display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    margin-bottom:32px;
+  }
+  .qz-btn {
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    padding:20px 28px; border-radius:16px; border:2px solid transparent;
+    font-family:'Outfit',sans-serif; font-weight:800;
+    font-size:1.05rem; cursor:pointer;
+    transition:all .22s ease; letter-spacing:.3px;
+    position:relative; overflow:hidden;
+  }
+  .qz-btn::before {
+    content:''; position:absolute; inset:0;
+    opacity:0; transition:opacity .22s;
+  }
+  .qz-btn-v {
+    background:rgba(34,197,94,.1);
+    border-color:rgba(34,197,94,.3);
+    color:#4ADE80;
+  }
+  .qz-btn-v:hover:not(:disabled) {
+    background:rgba(34,197,94,.18);
+    border-color:#22C55E;
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(34,197,94,.2);
+  }
+  .qz-btn-f {
+    background:rgba(239,68,68,.1);
+    border-color:rgba(239,68,68,.3);
+    color:#F87171;
+  }
+  .qz-btn-f:hover:not(:disabled) {
+    background:rgba(239,68,68,.18);
+    border-color:#EF4444;
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(239,68,68,.2);
+  }
+  .qz-btn:disabled { cursor:default; transform:none !important; }
+ 
+  /* selected states */
+  .qz-btn.selected-correct {
+    background:rgba(34,197,94,.22);
+    border-color:#22C55E;
+    box-shadow:0 0 0 3px rgba(34,197,94,.15);
+    color:#4ADE80;
+  }
+  .qz-btn.selected-wrong {
+    background:rgba(239,68,68,.22);
+    border-color:#EF4444;
+    box-shadow:0 0 0 3px rgba(239,68,68,.15);
+    color:#F87171;
+  }
+  .qz-btn.correct-reveal {
+    background:rgba(34,197,94,.15);
+    border-color:rgba(34,197,94,.5);
+    color:#4ADE80;
+  }
+ 
+  /* explanation box */
+  .qz-explain {
+    border-radius:14px; padding:20px 24px;
+    display:flex; gap:14px; align-items:flex-start;
+    animation:slideUp .35s ease;
+    margin-bottom:28px;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(12px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .qz-explain.correct-exp {
+    background:rgba(34,197,94,.1);
+    border:1px solid rgba(34,197,94,.25);
+  }
+  .qz-explain.wrong-exp {
+    background:rgba(239,68,68,.1);
+    border:1px solid rgba(239,68,68,.25);
+  }
+  .qz-exp-icon {
+    font-size:1.4rem; flex-shrink:0; margin-top:1px;
+  }
+  .qz-explain .qz-verdict {
+    font-family:'Outfit',sans-serif; font-weight:800;
+    font-size:1rem; margin-bottom:4px;
+  }
+  .qz-explain .qz-exp-text {
+    font-size:.88rem; color:var(--light); line-height:1.65;
+  }
+ 
+  /* next button */
+  .qz-next {
+    display:flex; align-items:center; gap:10px;
+    background:linear-gradient(90deg,var(--sun),var(--amber));
+    color:var(--deep);
+    padding:14px 32px; border-radius:100px;
+    font-family:'Outfit',sans-serif; font-weight:800;
+    font-size:.95rem; border:none; cursor:pointer;
+    box-shadow:0 6px 24px rgba(255,193,7,.4);
+    transition:transform .2s, box-shadow .2s;
+    margin-left:auto; display:flex;
+  }
+  .qz-next:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 32px rgba(255,193,7,.5);
+  }
+ 
+  /* result screen */
+  .qz-result {
+    text-align:center; padding:16px 0;
+    animation:slideUp .5s ease;
+  }
+  .qz-sun-big {
+    font-size:5rem; margin-bottom:12px; line-height:1;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ filter:drop-shadow(0 0 12px rgba(255,193,7,.5)); }
+    50%{ filter:drop-shadow(0 0 28px rgba(255,193,7,.9)); }
+  }
+  .qz-result h2 {
+    font-family:'Outfit',sans-serif; font-weight:900;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    letter-spacing:-1.5px; line-height:1.1; margin-bottom:12px;
+  }
+  .qz-result .score-display {
+    font-family:'Outfit',sans-serif; font-weight:900;
+    font-size:clamp(3rem,8vw,6rem);
+    letter-spacing:-4px; line-height:1;
+    background:linear-gradient(90deg,var(--sun),var(--coral));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text; margin:20px 0;
+  }
+  .qz-result .score-sub {
+    font-size:1rem; color:var(--muted); margin-bottom:32px;
+  }
+  .qz-result .feedback-msg {
+    font-size:1.05rem; color:var(--light); line-height:1.7;
+    max-width:520px; margin:0 auto 36px; font-weight:300;
+  }
+  .qz-stars {
+    display:flex; justify-content:center; gap:8px;
+    font-size:2rem; margin-bottom:24px;
+  }
+  .qz-restart {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--glass); border:1px solid var(--glass-b);
+    color:var(--light); padding:13px 28px; border-radius:100px;
+    font-weight:600; font-size:.9rem; cursor:pointer;
+    transition:border-color .2s, color .2s;
+    margin-top:8px;
+  }
+  .qz-restart:hover { border-color:var(--sun); color:var(--sun); }
+  .qz-review {
+    margin-top:48px; text-align:left;
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  .qz-rev-item {
+    display:flex; align-items:center; gap:10px;
+    background:var(--glass); border:1px solid var(--glass-b);
+    border-radius:12px; padding:14px 18px;
+    font-size:.82rem; color:var(--light); line-height:1.4;
+  }
+  .qz-rev-icon { font-size:1.1rem; flex-shrink:0; }
+ 
+  @media(max-width:900px) {
+    .quiz-wrap { padding:72px 24px; }
+    .qz-card { padding:32px 24px; }
+    .qz-review { grid-template-columns:1fr; }
+  }
 `;
+
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 function useReveal() {
@@ -622,10 +875,10 @@ const STEPS = [
 ];
 
 const INSTALL = [
-  { img: IMAGES.panels,  tag: "Componente", title: "Painéis Fotovoltaicos",  desc: "Células de silício com 15–22% de eficiência e vida útil de 25+ anos." },
-  { img: IMAGES.inverter,tag: "Equipamento", title: "Inversores Solares",     desc: "Convertem CC em CA. Modelos string, microinversores ou híbridos." },
-  { img: IMAGES.rooftop, tag: "Residencial", title: "Telhados e Comércios",   desc: "Orientação norte-sul e inclinação 20–35° maximizam a captação no Brasil." },
-  { img: IMAGES.farm,    tag: "Industrial",  title: "Usinas Fotovoltaicas",   desc: "Parques solares em escala GW abastecem cidades inteiras." },
+  { img: IMAGES.panels, tag: "Componente", title: "Painéis Fotovoltaicos", desc: "Células de silício com 15–22% de eficiência e vida útil de 25+ anos." },
+  { img: IMAGES.inverter, tag: "Equipamento", title: "Inversores Solares", desc: "Convertem CC em CA. Modelos string, microinversores ou híbridos." },
+  { img: IMAGES.rooftop, tag: "Residencial", title: "Telhados e Comércios", desc: "Orientação norte-sul e inclinação 20–35° maximizam a captação no Brasil." },
+  { img: IMAGES.farm, tag: "Industrial", title: "Usinas Fotovoltaicas", desc: "Parques solares em escala GW abastecem cidades inteiras." },
 ];
 
 const PROS = [
@@ -648,13 +901,219 @@ const CONS = [
 ];
 
 const CURIO = [
-  { n:"173.000 TW", l:"Potencial Solar", t:"A Terra recebe 173 mil terawatts do Sol — 10.000 vezes mais do que toda a humanidade consome atualmente." },
-  { n:"1,5h",      l:"Para o Mundo",    t:"Em apenas 90 minutos, a energia solar que chega à Terra supriria o consumo mundial por um ano inteiro." },
-  { n:"30%/ano",   l:"Crescimento",     t:"A capacidade solar global cresce ~30% ao ano, sendo a fonte de energia que mais se expande no planeta." },
-  { n:">25 anos",  l:"Vida Útil",       t:"Painéis modernos mantêm 80% da eficiência após 25 anos e podem operar por até 40 anos com boa manutenção." },
-  { n:"7%",        l:"Energia Global",  t:"Em 2024, solar já responde por 7% da geração elétrica mundial, com meta de 25% até 2030 pela IEA." },
-  { n:"0 CO₂",     l:"Na Operação",     t:"Cada kW instalado evita ~0,5 tonelada de CO₂/ano — equivalente a plantar 25 árvores anualmente." },
+  { n: "173.000 TW", l: "Potencial Solar", t: "A Terra recebe 173 mil terawatts do Sol — 10.000 vezes mais do que toda a humanidade consome atualmente." },
+  { n: "1,5h", l: "Para o Mundo", t: "Em apenas 90 minutos, a energia solar que chega à Terra supriria o consumo mundial por um ano inteiro." },
+  { n: "30%/ano", l: "Crescimento", t: "A capacidade solar global cresce ~30% ao ano, sendo a fonte de energia que mais se expande no planeta." },
+  { n: ">25 anos", l: "Vida Útil", t: "Painéis modernos mantêm 80% da eficiência após 25 anos e podem operar por até 40 anos com boa manutenção." },
+  { n: "7%", l: "Energia Global", t: "Em 2024, solar já responde por 7% da geração elétrica mundial, com meta de 25% até 2030 pela IEA." },
+  { n: "0 CO₂", l: "Na Operação", t: "Cada kW instalado evita ~0,5 tonelada de CO₂/ano — equivalente a plantar 25 árvores anualmente." },
 ];
+
+
+const QUIZ = [
+  {
+    q: "A energia solar fotovoltaica converte a luz do sol diretamente em eletricidade.",
+    answer: true,
+    trueExp: "Correto! O efeito fotovoltaico acontece quando os fótons da luz solar atingem as células de silício dos painéis e liberam elétrons, gerando corrente elétrica contínua (CC) — que depois é convertida em corrente alternada (CA) pelo inversor.",
+    falseExp: "Na verdade, isso é verdade. O efeito fotovoltaico converte luz diretamente em eletricidade, sem precisar de calor nem de combustão — por isso é uma fonte tão limpa e silenciosa.",
+  },
+  {
+    q: "O Brasil é um dos países com menor potencial solar do mundo, por estar longe do equador.",
+    answer: false,
+    trueExp: "Na verdade, essa afirmação está errada. O Brasil, por estar em uma região tropical e próximo ao equador, recebe em média mais de 5 kWh/m² por dia — um dos índices mais altos do planeta, superior até ao de países como Alemanha e Espanha.",
+    falseExp: "Correto! O Brasil está entre os países com MAIOR potencial solar do mundo. Por estar em zona tropical, recebe alta irradiação solar em praticamente todo o território, tornando-se um dos maiores mercados de energia solar.",
+  },
+  {
+    q: "Um painel solar consegue gerar eletricidade mesmo em dias nublados, porém com eficiência reduzida.",
+    answer: true,
+    trueExp: "Verdade! Painéis fotovoltaicos conseguem aproveitar a luz difusa que atravessa as nuvens. A eficiência pode cair para 10% a 25% do normal, mas a geração não para completamente — o sol continua emitindo radiação mesmo por trás das nuvens.",
+    falseExp: "Na verdade, isso é correto. Painéis solares continuam gerando energia em dias nublados, usando a luz difusa. A eficiência cai bastante, mas não vai a zero — o que significa que o sistema ainda contribui com energia mesmo nesses dias.",
+  },
+  {
+    q: "A vida útil de um painel solar moderno é de apenas 5 anos, pois as células se desgastam rapidamente.",
+    answer: false,
+    trueExp: "Essa afirmação está incorreta. Painéis fotovoltaicos modernos têm garantia de fábrica de 25 anos e podem durar até 40 anos. Após 25 anos, mantêm em torno de 80% da eficiência original — um desempenho excelente para qualquer equipamento.",
+    falseExp: "Exato! Painéis solares modernos são muito duráveis. Com garantia de 25 anos pelos fabricantes e vida útil que pode chegar a 40 anos, eles são um dos equipamentos com melhor relação custo-benefício no longo prazo.",
+  },
+  {
+    q: "O inversor solar é o equipamento responsável por transformar a corrente contínua dos painéis em corrente alternada para uso doméstico.",
+    answer: true,
+    trueExp: "Perfeito! O inversor é o 'coração' do sistema fotovoltaico. Os painéis geram corrente contínua (CC), mas os aparelhos domésticos e a rede elétrica funcionam com corrente alternada (CA). O inversor faz essa conversão de forma eficiente, com perdas geralmente inferiores a 5%.",
+    falseExp: "Na verdade, essa é exatamente a função do inversor! Sem ele, a energia gerada pelos painéis não poderia ser usada nos aparelhos domésticos nem injetada na rede elétrica, pois os painéis produzem CC e os equipamentos precisam de CA.",
+  },
+  {
+    q: "Em apenas 1 hora e meia, o Sol envia à Terra energia suficiente para suprir o consumo humano mundial por um ano inteiro.",
+    answer: true,
+    trueExp: "Impressionante, mas verdadeiro! A Terra recebe 173.000 terawatts de energia solar continuamente. Isso equivale a abastecer todo o consumo humano do planeta por um ano em apenas 90 minutos — o que mostra o enorme potencial inexplorado dessa fonte.",
+    falseExp: "Surpreendentemente, isso é verdade! O Sol irradia uma quantidade absurda de energia: a Terra recebe 173 mil terawatts constantemente. Em 1 hora e meia, já chega mais energia do que toda a humanidade consome em 365 dias.",
+  },
+  {
+    q: "Instalar painéis solares valoriza o imóvel, tornando-o mais atrativo no mercado imobiliário.",
+    answer: true,
+    trueExp: "Correto! Estudos mostram que imóveis com sistema solar instalado podem valer até 10% a mais do que imóveis similares sem o sistema. Além disso, vendem até 20% mais rápido, pois compradores enxergam a economia futura na conta de energia como um benefício concreto.",
+    falseExp: "Na verdade, isso é verdade. Imóveis com energia solar são mais valorizados no mercado — podem custar até 10% a mais e vender mais rápido, pois a economia na conta de luz é um benefício real e duradouro que os compradores levam em conta.",
+  },
+  {
+    q: "A geração de energia solar não produz nenhuma emissão de CO₂ durante o seu funcionamento, contribuindo para reduzir as mudanças climáticas.",
+    answer: true,
+    trueExp: "Verdade! Durante a operação, os painéis solares não emitem absolutamente nenhum gás de efeito estufa. Cada kW instalado evita cerca de 0,5 tonelada de CO₂ por ano — equivalente a plantar 25 árvores. Ao longo de 25 anos, um sistema residencial típico evita mais de 30 toneladas de CO₂.",
+    falseExp: "Na verdade, isso é correto. A operação de painéis solares é completamente limpa — zero emissão de CO₂, zero ruído, zero poluição. Embora haja emissões na fabricação dos painéis, o 'tempo de retorno energético' é de apenas 1 a 3 anos, e depois disso tudo é ganho para o clima.",
+  },
+];
+
+// ─── Quiz Component ───────────────────────────────────────────────────────────
+function Quiz() {
+  const [current, setCurrent] = useState(0);
+  const [answered, setAnswered] = useState(null); // null | true | false
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [history, setHistory] = useState([]); // {correct: bool}[]
+
+  const q = QUIZ[current];
+  const progress = ((current) / QUIZ.length) * 100;
+
+  function handleAnswer(choice) {
+    if (answered !== null) return;
+    const correct = choice === q.answer;
+    setAnswered(choice);
+    if (correct) setScore(s => s + 1);
+    setHistory(h => [...h, { correct }]);
+  }
+
+  function handleNext() {
+    if (current + 1 >= QUIZ.length) {
+      setDone(true);
+    } else {
+      setCurrent(c => c + 1);
+      setAnswered(null);
+    }
+  }
+
+  function handleRestart() {
+    setCurrent(0);
+    setAnswered(null);
+    setScore(0);
+    setDone(false);
+    setHistory([]);
+  }
+
+  const stars = score <= 2 ? 1 : score <= 4 ? 2 : score <= 6 ? 3 : score <= 7 ? 4 : 5;
+  const feedbacks = [
+    "Continue estudando! Cada pergunta errada é uma oportunidade de aprender algo novo sobre energia solar. ☀️",
+    "Bom começo! Você absorveu parte do conteúdo. Revise as seções e tente novamente!",
+    "Nada mal! Você tem um bom conhecimento sobre energia solar. Continue explorando o tema!",
+    "Muito bem! Você demonstrou um ótimo domínio sobre energia solar. Parabéns!",
+    "Incrível! Você é um expert em energia solar! Pode ensinar os outros! 🌟",
+  ];
+
+  const userAnsweredTrue = answered === true;
+  const userAnsweredFalse = answered === false;
+  const wasCorrect = answered !== null && answered === q.answer;
+
+  if (done) {
+    return (
+      <div className="qz-result">
+        <div className="qz-sun-big">☀️</div>
+        <h2>Quiz Concluído!</h2>
+        <div className="score-display">{score}/{QUIZ.length}</div>
+        <p className="score-sub">perguntas corretas</p>
+        <div className="qz-stars">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i} style={{ opacity: i < stars ? 1 : 0.2 }}>⭐</span>
+          ))}
+        </div>
+        <p className="feedback-msg">{feedbacks[stars - 1]}</p>
+        <button className="btn-primary" onClick={handleRestart} style={{ margin: "0 auto", display: "flex" }}>
+          🔄 Tentar Novamente
+        </button>
+        <div className="qz-review">
+          {QUIZ.map((qq, i) => (
+            <div className="qz-rev-item" key={i}>
+              <span className="qz-rev-icon">{history[i]?.correct ? "✅" : "❌"}</span>
+              <span>{qq.q.length > 72 ? qq.q.slice(0, 72) + "…" : qq.q}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* meta row */}
+      <div className="qz-meta">
+        <span className="qz-counter">Pergunta {current + 1} de {QUIZ.length}</span>
+        <div className="qz-score-live">
+          <span className="qz-score-dot" />
+          {score} {score === 1 ? "acerto" : "acertos"} até agora
+        </div>
+      </div>
+
+      {/* progress */}
+      <div className="qz-progress-track">
+        <div className="qz-progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+
+      {/* card */}
+      <div className="qz-card">
+        <div className="qz-q-num">Verdadeiro ou Falso?</div>
+        <p className="qz-question">{q.q}</p>
+
+        {/* V/F buttons */}
+        <div className="qz-btns">
+          <button
+            className={`qz-btn qz-btn-v${answered !== null
+                ? userAnsweredTrue
+                  ? wasCorrect ? " selected-correct" : " selected-wrong"
+                  : q.answer === true ? " correct-reveal" : ""
+                : ""
+              }`}
+            onClick={() => handleAnswer(true)}
+            disabled={answered !== null}
+          >
+            <span style={{ fontSize: "1.3rem" }}>✓</span>
+            Verdadeiro
+          </button>
+          <button
+            className={`qz-btn qz-btn-f${answered !== null
+                ? userAnsweredFalse
+                  ? wasCorrect ? " selected-correct" : " selected-wrong"
+                  : q.answer === false ? " correct-reveal" : ""
+                : ""
+              }`}
+            onClick={() => handleAnswer(false)}
+            disabled={answered !== null}
+          >
+            <span style={{ fontSize: "1.3rem" }}>✗</span>
+            Falso
+          </button>
+        </div>
+
+        {/* explanation */}
+        {answered !== null && (
+          <div className={`qz-explain ${wasCorrect ? "correct-exp" : "wrong-exp"}`}>
+            <span className="qz-exp-icon">{wasCorrect ? "🎉" : "💡"}</span>
+            <div>
+              <div className="qz-verdict" style={{ color: wasCorrect ? "#4ADE80" : "#F87171" }}>
+                {wasCorrect ? "Resposta correta!" : "Resposta incorreta!"}
+              </div>
+              <p className="qz-exp-text">
+                {answered === true ? q.trueExp : q.falseExp}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* next */}
+        {answered !== null && (
+          <button className="qz-next" onClick={handleNext} style={{ display: "flex", marginLeft: "auto" }}>
+            {current + 1 >= QUIZ.length ? "Ver resultado 🏆" : "Próxima pergunta →"}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function EnergiasSolar() {
@@ -675,16 +1134,15 @@ export default function EnergiasSolar() {
       {/* ── NAV ── */}
       <nav>
         <div className="logo">
-          <div className="logo-sun" />
-          Solar
-          <img src="" alt="" />
+          {/* <div className="logo-sun" /> */}
+          <img className="logoImg" src={logo} alt="" />
         </div>
         <ul className="nav-links">
-          {[["O que é","o-que-e"],["Como Funciona","como-funciona"],["Estrutura","estrutura"],["Vantagens","vantagens"],["Curiosidades","curiosidades"]].map(([l,id]) => (
-            <li key={id}><a href={`#${id}`} onClick={(e)=>{e.preventDefault();go(id)}}>{l}</a></li>
+          {[["O que é", "o-que-e"], ["Como Funciona", "como-funciona"], ["Estrutura", "estrutura"], ["Vantagens", "vantagens"], ["Curiosidades", "curiosidades"]].map(([l, id]) => (
+            <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); go(id) }}>{l}</a></li>
           ))}
         </ul>
-        <button className="nav-cta" onClick={()=>go("o-que-e")}>Explorar ↓</button>
+        <button className="nav-cta" onClick={() => go("o-que-e")}>Explorar ↓</button>
       </nav>
 
       {/* ── HERO ── */}
@@ -706,10 +1164,10 @@ export default function EnergiasSolar() {
               Descubra como capturamos essa força e transformamos luz em eletricidade limpa.
             </p>
             <div className="hero-btns rv on d3">
-              <button className="btn-primary" onClick={()=>go("o-que-e")}>
+              <button className="btn-primary" onClick={() => go("o-que-e")}>
                 Explorar ↓
               </button>
-              <button className="btn-ghost" onClick={()=>go("como-funciona")}>
+              <button className="btn-ghost" onClick={() => go("como-funciona")}>
                 Como funciona
               </button>
             </div>
@@ -728,7 +1186,7 @@ export default function EnergiasSolar() {
               </div>
             </div>
             <div className="hero-badges rv on d3">
-              {["Fonte renovável","Zero emissão CO₂","Tecnologia madura","Brasil: Top 5 solar"].map(b=>(
+              {["Fonte renovável", "Zero emissão CO₂", "Tecnologia madura", "Brasil: Top 5 solar"].map(b => (
                 <div className="hero-badge-item" key={b}>
                   <span className="badge-dot" />{b}
                 </div>
@@ -747,7 +1205,7 @@ export default function EnergiasSolar() {
       <div className="band">
         <span className="band-label">Presente em</span>
         <div className="band-items">
-          {["Residências","Comércios","Indústrias","Escolas","Hospitais","Usinas","Satélites","Calculadoras"].map(b=>(
+          {["Residências", "Comércios", "Indústrias", "Escolas", "Hospitais", "Usinas", "Satélites", "Calculadoras"].map(b => (
             <span className="band-item" key={b}>◆ {b}</span>
           ))}
         </div>
@@ -761,19 +1219,19 @@ export default function EnergiasSolar() {
         <h2 className="sh rv d1">O que é Energia Solar?</h2>
         <div className="what-grid">
           <div>
-            <p className="sd rv d2">
+            <p className="sd  rv d2">
               Energia solar é a energia obtida diretamente da radiação emitida pelo Sol. É a maior fonte
               de energia do sistema solar — limpa, renovável e praticamente inesgotável na escala humana.
             </p>
-            <p className="sd rv d3" style={{marginTop:16}}>
+            <p className="sd rv d3" style={{ marginTop: 16 }}>
               Ela pode ser aproveitada de duas formas: <strong>fotovoltaica</strong> (converte luz em eletricidade)
               e <strong>térmica</strong> (aproveita o calor para aquecimento de água e ambientes).
               O Brasil possui uma das maiores irradiações solares do mundo — acima de 5 kWh/m² por dia
               em todo o território — tornando-se um dos maiores mercados solares do planeta.
             </p>
             <div className="chips rv d4">
-              {[["Renovável",true],["Limpa",false],["Inesgotável",true],["Silenciosa",false],["Brasileira",true],["Econômica",false]].map(([t,h])=>(
-                <span key={t} className={`chip${h?" hl":""}`}>{t}</span>
+              {[["Renovável", true], ["Limpa", false], ["Inesgotável", true], ["Silenciosa", false], ["Brasileira", true], ["Econômica", false]].map(([t, h]) => (
+                <span key={t} className={`chip${h ? " hl" : ""}`}>{t}</span>
               ))}
             </div>
           </div>
@@ -797,15 +1255,15 @@ export default function EnergiasSolar() {
             <div className="ey rv">Processo</div>
             <h2 className="sh rv d1">Como Funciona?</h2>
           </div>
-          <p className="sd rv d2" style={{paddingTop:28}}>
+          <p className="sd rv d2" style={{ paddingTop: 28 }}>
             Da luz do Sol até a tomada da sua casa — o processo fotovoltaico é elegante, silencioso e
             completamente sem emissões.
           </p>
         </div>
         <div className="steps">
-          {STEPS.map((s,i)=>(
-            <div className={`step rv sc d${i+1}`} key={i}>
-              <div className="step-num">{i+1}</div>
+          {STEPS.map((s, i) => (
+            <div className={`step rv sc d${i + 1}`} key={i}>
+              <div className="step-num">{i + 1}</div>
               <div className="step-ico">{s.ico}</div>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
@@ -820,14 +1278,14 @@ export default function EnergiasSolar() {
       <div className="sec" id="estrutura">
         <div className="ey rv">Componentes</div>
         <h2 className="sh rv d1">Estrutura e Locais de Instalação</h2>
-        <p className="sd rv d2">
+        <p className="sd subTi rv d2">
           Um sistema fotovoltaico completo vai dos painéis ao inversor. Pode ser instalado em
           telhados, terrenos ou em grandes usinas — cada escala tem sua aplicação ideal.
         </p>
         <div className="inst-grid">
-          {INSTALL.map((c,i)=>(
-            <div key={i} className={`inst-card rv sc d${i+1}`}>
-              <div className="inst-img"><img src={c.img} alt={c.title} loading="lazy"/></div>
+          {INSTALL.map((c, i) => (
+            <div key={i} className={`inst-card rv sc d${i + 1}`}>
+              <div className="inst-img"><img src={c.img} alt={c.title} loading="lazy" /></div>
               <div className="inst-body">
                 <div className="inst-tag">{c.tag}</div>
                 <h3>{c.title}</h3>
@@ -851,8 +1309,8 @@ export default function EnergiasSolar() {
               <h3>Vantagens</h3>
             </div>
             <ul className="pc-list">
-              {PROS.map((p,i)=>(
-                <li key={i}><span className="pc-dot"/>{p}</li>
+              {PROS.map((p, i) => (
+                <li key={i}><span className="pc-dot" />{p}</li>
               ))}
             </ul>
           </div>
@@ -862,8 +1320,8 @@ export default function EnergiasSolar() {
               <h3>Desvantagens</h3>
             </div>
             <ul className="pc-list">
-              {CONS.map((c,i)=>(
-                <li key={i}><span className="pc-dot"/>{c}</li>
+              {CONS.map((c, i) => (
+                <li key={i}><span className="pc-dot" />{c}</li>
               ))}
             </ul>
           </div>
@@ -876,10 +1334,10 @@ export default function EnergiasSolar() {
       <div className="sec" id="curiosidades">
         <div className="ey rv">Você Sabia?</div>
         <h2 className="sh rv d1">Curiosidades Solares</h2>
-        <p className="sd rv d2">Números surpreendentes sobre a estrela que nos mantém vivos.</p>
+        <p className="sd subTi rv d2">Números surpreendentes sobre a estrela que nos mantém vivos.</p>
         <div className="curio-grid">
-          {CURIO.map((c,i)=>(
-            <div key={i} className={`curio-card rv d${(i%3)+1}`}>
+          {CURIO.map((c, i) => (
+            <div key={i} className={`curio-card rv d${(i % 3) + 1}`}>
               <div className="curio-num">{c.n}</div>
               <div className="curio-lbl">{c.l}</div>
               <p>{c.t}</p>
@@ -907,12 +1365,12 @@ export default function EnergiasSolar() {
               concreto rumo a um planeta mais limpo, uma economia mais justa e um futuro energeticamente
               soberano.
             </p>
-            <button className="btn-primary" style={{marginTop:28}} onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>
+            <button className="btn-primary" style={{ marginTop: 28 }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
               ↑ Voltar ao início
             </button>
           </div>
           <div className="concl-stats rv fr d2">
-            {[["#1","Fonte de energia mais barata do mundo"],["1M+","Empregos no setor solar brasileiro"],["90%","Queda no custo desde 2010"],["2030","Meta: 25% da energia global"]].map(([n,l])=>(
+            {[["#1", "Fonte de energia mais barata do mundo"], ["1M+", "Empregos no setor solar brasileiro"], ["90%", "Queda no custo desde 2010"], ["2030", "Meta: 25% da energia global"]].map(([n, l]) => (
               <div className="cs" key={l}>
                 <div className="n">{n}</div>
                 <div className="l">{l}</div>
@@ -922,14 +1380,29 @@ export default function EnergiasSolar() {
         </div>
       </div>
 
+
+      {/* ── QUIZ ── */}
+      <div className="quiz-wrap" id="quiz">
+        <div className="quiz-inner">
+          <div className="ey rv on">Quiz</div>
+          <h2 className="sh rv on d1" style={{ marginBottom: 8 }}>Teste seu Conhecimento!</h2>
+          <p className="sd subTi rv on d2" style={{ marginBottom: 48 }}>
+            Você prestou atenção? Responda as 8 perguntas abaixo e descubra quanto aprendeu sobre energia solar.
+          </p>
+          <Quiz />
+        </div>
+      </div>
+
       {/* ── FOOTER ── */}
       <footer>
         <div className="f-logo">
-          <div className="f-sun"/>
-          Sol<span style={{color:"var(--sun)"}}>ar</span>
+          {/* <div className="f-sun"/> */}
+          {/* Sol<span style={{color:"var(--sun)"}}>ar</span> */}
+          <img className="logoImg" src={logo} alt="" />
         </div>
-        <p>Projeto Feira de Ciências · 2025</p>
-        <p>Educação para um futuro sustentável 🌱</p>
+        <p>Feito por: <strong>João Mauricio</strong>, <strong>Vitor</strong>, <strong>Leonardo</strong>, <strong>Thaylor</strong></p>
+        <p> 2026</p>
+        {/* <p>Educação para um futuro sustentável 🌱</p> */}
       </footer>
     </>
   );
